@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speedsoft</title>
+    <script type="module" crossorigin src="./assets/index-CmDu0hxO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-zDdcb-NB.css">
+  </head>
+  <body>
+    <main id="menu">
+      <header id="topbar">
+        <div class="brand">
+          <span class="logo">SPEED<span>SOFT</span></span>
+          <span class="sub">PRO CIRCUIT</span>
+        </div>
+        <nav id="navTabs" role="tablist" aria-label="Main sections">
+          <button type="button" role="tab" data-view="play" aria-selected="true">Play</button>
+          <button type="button" role="tab" data-view="customize" aria-selected="false">Customize</button>
+          <button type="button" role="tab" data-view="career" aria-selected="false">Career &amp; Pass</button>
+          <button type="button" role="tab" data-view="stats" aria-selected="false">
+            Stats &amp; Messages <span id="unreadBadge" class="pillCount" hidden>0</span>
+          </button>
+          <button type="button" role="tab" data-view="settings" aria-selected="false">Settings</button>
+        </nav>
+        <div class="statusStrip">
+          <span id="navDivision" class="divBadge">D5</span>
+          <div class="tierChip">
+            <span id="navTier">LV 1</span>
+            <div class="miniBar"><i id="navXpFill"></i></div>
+          </div>
+          <span id="navCredits" class="creditChip">120 CR</span>
+          <span id="equipped" class="gunChip">SSG1</span>
+        </div>
+      </header>
+
+      <div class="stageWrap">
+        <!-- PLAY & MAP SELECT -->
+        <section id="viewPlay" class="view">
+          <div class="playGrid">
+            <div class="card playLeft">
+              <h2 id="heading">Match Setup</h2>
+              <div id="modeCards" class="modeGrid" role="group" aria-label="Game mode">
+                <button type="button" data-mode="career" aria-pressed="true">
+                  <strong>Career Ranked</strong>
+                  <small>D5→PRO · Skill Points · Rival Squads</small>
+                </button>
+                <button type="button" data-mode="match" aria-pressed="false">
+                  <strong>3v3 Elimination</strong>
+                  <small>Custom Bot Match · One-Hit Air-Out</small>
+                </button>
+                <button type="button" data-mode="flag" aria-pressed="false">
+                  <strong>3v3 Center Flag</strong>
+                  <small>Pull Center Flag Across Enemy Break</small>
+                </button>
+                <button type="button" data-mode="hill" aria-pressed="false">
+                  <strong>3v3 King of Hill</strong>
+                  <small>Hold Mid Control Zone · 3s Respawns</small>
+                </button>
+                <button type="button" data-mode="practice" aria-pressed="false">
+                  <strong>Practice &amp; Range</strong>
+                  <small>Timed 7-Plate Snap Drill · Earn XP &amp; CR</small>
+                </button>
+              </div>
+
+              <div id="careerMatchCard" class="matchCard">
+                <div class="rivalHead">
+                  <span id="rivalBadge" class="rivalTag">SYG</span>
+                  <div>
+                    <div id="rivalName">TEAM SYG</div>
+                    <div id="rivalMeta" class="muted">Project N1 · Ranked Series</div>
+                  </div>
+                </div>
+                <div id="divSummary" class="divMeta">D5 · 40 / 100 RP</div>
+              </div>
+
+              <div class="inlineControls">
+                <label id="seriesWrap" class="fieldBox">
+                  Series Length
+                  <select id="seriesLen" aria-label="Series length">
+                    <option value="2">First to 2</option>
+                    <option value="3" selected>First to 3</option>
+                    <option value="5">First to 5</option>
+                  </select>
+                </label>
+                <div id="difficulty" class="diffPair">
+                  <label class="fieldBox">
+                    Allies
+                    <select id="allies" aria-label="Teammate difficulty">
+                      <option value="easy">Easy</option>
+                      <option value="normal" selected>Normal</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                  </label>
+                  <label class="fieldBox">
+                    Enemies
+                    <select id="enemies" aria-label="Opponent difficulty">
+                      <option value="easy">Easy</option>
+                      <option value="normal" selected>Normal</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <p id="rules" class="rulesLine"></p>
+
+              <button id="play" class="ctaPrimary">
+                <span id="action">Start match</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+
+            <div class="card playRight">
+              <div class="sectionHead">
+                <h2>Map Select &amp; Layout</h2>
+                <span id="mapMeta" class="muted">SYG Turf Arena</span>
+              </div>
+              <div class="mapPreviewBox">
+                <canvas id="mapCanvas" width="440" height="250"></canvas>
+                <div class="mapOverlayLabel">
+                  <strong id="mapTitle">SYG Turf Arena</strong>
+                  <span>Symmetrical 3v3 Layout</span>
+                </div>
+              </div>
+              <div id="mapList" class="mapList" role="listbox" aria-label="Field layout"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMIZE & 360° OPERATOR STUDIO -->
+        <section id="viewCustomize" class="view" hidden>
+          <div class="customGrid">
+            <div class="card customLeft">
+              <div id="customTabs" class="subTabs" role="tablist">
+                <button type="button" role="tab" data-tab="operator" aria-selected="true">Operator Drip</button>
+                <button type="button" role="tab" data-tab="replica" aria-selected="false">Replica &amp; Parts</button>
+                <button type="button" role="tab" data-tab="team" aria-selected="false">Team Branding</button>
+              </div>
+
+              <!-- OPERATOR GEAR -->
+              <div id="custOperator" class="customPane">
+                <div class="swatchGrid3">
+                  <label class="swatchInput">Jersey <input id="jersey" type="color" /></label>
+                  <label class="swatchInput">Mask <input id="maskColor" type="color" /></label>
+                  <label class="swatchInput">Trim <input id="trim" type="color" /></label>
+                  <label class="swatchInput">Gloves <input id="glove" type="color" /></label>
+                  <label class="swatchInput">Pads <input id="pad" type="color" /></label>
+                  <label class="swatchInput">Tracer BB <input id="tracer" type="color" /></label>
+                </div>
+                <h3>Headband</h3>
+                <div id="dripHeadband" class="dripGrid"></div>
+                <h3>Jersey Pattern</h3>
+                <div id="dripJersey" class="dripGrid"></div>
+                <h3>Mask Lens Tint</h3>
+                <div id="dripLens" class="dripGrid"></div>
+              </div>
+
+              <!-- REPLICA PARTS & PAINT -->
+              <div id="custReplica" class="customPane" hidden>
+                <div id="replicas" class="replicaGrid" role="group" aria-label="Choose replica"></div>
+                <p id="stats" class="statsStrip" aria-live="polite"></p>
+                <div class="grid2">
+                  <label class="fieldBox">Muzzle<select id="muzzle">
+                    <option value="suppressor">Suppressor</option>
+                    <option value="tracer">Tracer Unit</option>
+                    <option value="comp">Compensator</option>
+                    <option value="short">Short Barrel</option>
+                  </select></label>
+                  <label class="fieldBox">Optic<select id="optic">
+                    <option value="open">Open / Iron</option>
+                    <option value="reddot">Red Dot</option>
+                    <option value="rmr">Micro RMR</option>
+                    <option value="ghost">Ghost Ring</option>
+                  </select></label>
+                  <label class="fieldBox">Stock / Air<select id="stock">
+                    <option value="drop">Drop Stock</option>
+                    <option value="skeleton">Skeleton</option>
+                    <option value="tank">HPA Tank</option>
+                    <option value="stubby">Compact Cap</option>
+                  </select></label>
+                  <label class="fieldBox">Magazine<select id="mag">
+                    <option value="standard">Standard</option>
+                    <option value="extended">Extended</option>
+                    <option value="short">Short Stubby</option>
+                    <option value="drum">Drum Mag</option>
+                  </select></label>
+                  <label class="fieldBox">Underbarrel<select id="under">
+                    <option value="clean">Clean Rail</option>
+                    <option value="angled">Angled Grip</option>
+                    <option value="light">Tac Light</option>
+                  </select></label>
+                  <label class="fieldBox">Trigger<select id="trigger">
+                    <option value="blade">Speed Blade</option>
+                    <option value="flat">Flat CNC</option>
+                    <option value="curved">Curved</option>
+                  </select></label>
+                </div>
+                <div class="swatchGrid3">
+                  <label class="swatchInput">Body <input id="shell" type="color" /></label>
+                  <label class="swatchInput">Accent <input id="accent" type="color" /></label>
+                  <label class="swatchInput">Grip <input id="grip" type="color" /></label>
+                </div>
+                <h3>Anodize / Surface Finish</h3>
+                <div id="dripFinish" class="dripGrid"></div>
+              </div>
+
+              <!-- TEAM BRANDING & LOGO UPLOAD -->
+              <div id="custTeam" class="customPane" hidden>
+                <div class="textFields">
+                  <label class="textBox">
+                    Team Name
+                    <input id="teamName" type="text" maxlength="18" placeholder="APEX SPEED" />
+                  </label>
+                  <div class="grid2">
+                    <label class="textBox">
+                      Jersey Name
+                      <input id="jerseyName" type="text" maxlength="12" placeholder="VALIANT" />
+                    </label>
+                    <label class="textBox">
+                      Number
+                      <input id="jerseyNumber" type="text" maxlength="2" placeholder="07" />
+                    </label>
+                  </div>
+                </div>
+                <h3>Preset Team Emblems</h3>
+                <div id="logoPresets" class="logoGrid"></div>
+                <h3>Import Custom Team Logo</h3>
+                <div class="uploadRow">
+                  <img id="logoThumb" alt="Team logo preview" hidden />
+                  <label class="uploadBtn">
+                    Choose Image File (PNG / JPG / SVG)
+                    <input id="logoUpload" type="file" accept="image/*" hidden />
+                  </label>
+                  <button type="button" id="logoReset" class="btnGhost">Use Preset</button>
+                </div>
+                <p class="muted smallNote">Uploaded logos render live on your chest jersey and update instantly across the 360° Operator Studio.</p>
+              </div>
+
+              <div class="customFooter">
+                <button type="button" id="customReset" class="btnGhost">Reset Current Look</button>
+              </div>
+            </div>
+
+            <!-- RIGHT: 360° OPERATOR PREVIEW STUDIO -->
+            <div class="card previewStage">
+              <div class="stageHeader">
+                <div>
+                  <h2>360° Operator Studio</h2>
+                  <span class="muted">Drag character to inspect jersey, name/#, mask &amp; replica</span>
+                </div>
+                <div class="stageBtns">
+                  <button type="button" id="cycle" class="btnSmall">Preview Slide</button>
+                  <button type="button" id="aimPreview" class="btnSmall" aria-pressed="false">Sight View</button>
+                </div>
+              </div>
+              <div id="preview" aria-label="Interactive 360-degree 3D character preview"></div>
+              <div id="studioAngles" class="angleBar">
+                <button type="button" data-angle="spin" aria-pressed="true">360° Spin</button>
+                <button type="button" data-angle="front">Front Logo</button>
+                <button type="button" data-angle="side">Side Profile</button>
+                <button type="button" data-angle="back">Back Name &amp; #</button>
+                <button type="button" data-angle="head">Mask &amp; Lens</button>
+                <button type="button" data-angle="replica">Close Replica</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAREER, 98-TIER PASS & TEAM SKILL EDITOR -->
+        <section id="viewCareer" class="view" hidden>
+          <div class="careerTop card">
+            <div class="ladderHeader">
+              <div>
+                <h2>Ranked Division Ladder</h2>
+                <span id="divRpLabel" class="muted">D5 · 40 RP</span>
+              </div>
+              <div class="tierBlock">
+                <span id="passTierLabel">Tier 1 / 98</span>
+                <span id="passXpLabel" class="muted">0 / 100 XP</span>
+              </div>
+            </div>
+            <div id="divLadder" class="ladderRow"></div>
+            <div class="xpMeter">
+              <div class="xpFill" id="divRpFill"></div>
+            </div>
+            <div class="xpMeter passMeter">
+              <div class="xpFill mintFill" id="passXpFill"></div>
+            </div>
+          </div>
+
+          <div class="careerGrid">
+            <div class="card passCard">
+              <div class="sectionHead">
+                <h2>98-Tier Drip Progression</h2>
+                <button type="button" id="passJump" class="btnSmall">Jump to Current</button>
+              </div>
+              <p class="muted smallNote">Fast XP &amp; Credits from every match, bot game, and Range Drill. Cosmetics never affect weapon stats.</p>
+              <div id="passTrack" class="passTrack"></div>
+            </div>
+
+            <div class="card skillCard">
+              <div class="sectionHead">
+                <h2>Team Manager &amp; Skill Editor</h2>
+                <button type="button" id="respecSkills" class="btnSmall">Respec</button>
+              </div>
+              <div id="spCount" class="spBanner">2 SKILL POINTS AVAILABLE</div>
+              <div id="skillRows" class="skillRows"></div>
+              <p class="muted smallNote">Career victories award +1 Skill Point. Upgrades improve your AI teammates and your operator's agility &amp; reload speed.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATS & MESSAGES -->
+        <section id="viewStats" class="view" hidden>
+          <div class="statsLayout">
+            <div class="card">
+              <h2>Combat &amp; Circuit Statistics</h2>
+              <div id="statGrid" class="statGrid"></div>
+              <h2 class="mt">Recent Match Log</h2>
+              <div id="historyList" class="historyList"></div>
+            </div>
+            <div class="card">
+              <div class="sectionHead">
+                <h2>Circuit Messages &amp; Feed</h2>
+                <button type="button" id="markRead" class="btnSmall">Mark All Read</button>
+              </div>
+              <div id="messageList" class="messageList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS & VIEWMODEL -->
+        <section id="viewSettings" class="view" hidden>
+          <div class="settingsGrid">
+            <div class="card">
+              <h2>Gameplay &amp; First-Person Viewmodel</h2>
+              <div class="settingRow">
+                <div>
+                  <strong>Toggle-to-Snap (ADS)</strong>
+                  <small>Press F / Mouse 4 once to hold sight alignment</small>
+                </div>
+                <input id="toggleAim" type="checkbox" class="toggleCheck" />
+              </div>
+              <div class="settingRow">
+                <div>
+                  <strong>Hold-to-Sprint</strong>
+                  <small>Uncheck for toggle-sprint on Shift tap</small>
+                </div>
+                <input id="holdSprint" type="checkbox" class="toggleCheck" checked />
+              </div>
+              <label class="fieldBox mt">
+                Mask Camera Optics
+                <select id="optics" aria-label="Mask optics">
+                  <option value="action">Action Lens Warp</option>
+                  <option value="clean">Clean Flat Mask</option>
+                </select>
+              </label>
+
+              <h3 class="mt">First-Person Replica Position</h3>
+              <div class="sliderRow">
+                <span>Horizontal X <b id="vmXVal">0.00</b></span>
+                <input id="vmX" type="range" min="-0.06" max="0.06" step="0.005" value="0" />
+              </div>
+              <div class="sliderRow">
+                <span>Vertical Y <b id="vmYVal">0.00</b></span>
+                <input id="vmY" type="range" min="-0.06" max="0.06" step="0.005" value="0" />
+              </div>
+              <div class="sliderRow">
+                <span>Depth Z <b id="vmZVal">0.00</b></span>
+                <input id="vmZ" type="range" min="-0.06" max="0.06" step="0.005" value="0" />
+              </div>
+              <div id="vmPresets" class="presetBar">
+                <button type="button" data-vm="0,0,0">Standard</button>
+                <button type="button" data-vm="-0.025,-0.02,-0.02">Tight Tuck</button>
+                <button type="button" data-vm="0.025,-0.03,0.025">Peripheral Low</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Display &amp; Audio</h2>
+              <label class="fieldBox">
+                Render Resolution
+                <select id="graphics" aria-label="Graphics">
+                  <option value="native">Native Display</option>
+                  <option value="auto">Auto Adaptive</option>
+                  <option value="fast">Performance (720p)</option>
+                  <option value="sharp">High (1080p)</option>
+                </select>
+              </label>
+              <div class="sliderRow mt">
+                <span>Master Volume <b id="volumeVal">100%</b></span>
+                <input id="volume" type="range" min="0" max="1" step="0.05" value="1" />
+              </div>
+              <button type="button" id="muteBtn" class="btnGhost">Sound: Active</button>
+              <div class="sliderRow mt">
+                <span>Mouse Sensitivity <b id="sensVal">1.00x</b></span>
+                <input id="sens" type="range" min="0.4" max="2.2" step="0.05" value="1" />
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="sectionHead">
+                <h2>Keybinds &amp; Controls</h2>
+                <button type="button" id="resetKeys" class="btnSmall">Reset Defaults</button>
+              </div>
+              <p class="muted smallNote">Click any action below and press a new key to rebind.</p>
+              <div id="keybindGrid" class="keybindGrid"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- IN-GAME HUD -->
+    <div id="hud" hidden>
+      <div id="jumpHint" hidden></div>
+      <div id="drillBanner" hidden></div>
+      <div id="feed"></div>
+      <header>SPEEDSOFT &nbsp; / &nbsp; <span id="mode">PRACTICE</span><span id="sound"></span></header>
+      <div id="score" hidden></div>
+      <div id="objective" hidden></div>
+      <div id="round" hidden></div>
+      <div id="dot"></div>
+      <aside><span id="current"></span> &nbsp; <span id="state">SEMI</span> &nbsp; <b id="ammo"></b></aside>
+    </div>
+
+  </body>
+</html>
