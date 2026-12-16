@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speedsoft</title>
-    <script type="module" crossorigin src="./assets/index-CmDu0hxO.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-zDdcb-NB.css">
+    <script type="module" crossorigin src="./assets/index-Bb5iUNT8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BHw9w23E.css">
   </head>
   <body>
     <main id="menu">
@@ -45,6 +45,10 @@
                   <strong>Career Ranked</strong>
                   <small>D5→PRO · Skill Points · Rival Squads</small>
                 </button>
+                <button type="button" data-mode="room" aria-pressed="false">
+                  <strong>Custom Room</strong>
+                  <small>Invite friends · 2–6 players · Team tags</small>
+                </button>
                 <button type="button" data-mode="match" aria-pressed="false">
                   <strong>3v3 Elimination</strong>
                   <small>Custom Bot Match · One-Hit Air-Out</small>
@@ -63,6 +67,17 @@
                 </button>
               </div>
 
+              <div id="roomCard" class="matchCard" hidden>
+                <label id="roomSetup" class="fieldBox">Tags to win
+                  <select id="roomLimit"><option>5</option><option selected>10</option><option>20</option></select>
+                </label>
+                <div id="roomStatus" role="status"></div>
+                <div id="roomShare" hidden>
+                  <input id="inviteUrl" readonly aria-label="Room invite link">
+                  <button type="button" class="btnSmall" id="copyRoom">Copy invite</button>
+                </div>
+                <button type="button" id="leaveRoom" class="btnGhost" hidden>Leave room</button>
+              </div>
               <div id="careerMatchCard" class="matchCard">
                 <div class="rivalHead">
                   <span id="rivalBadge" class="rivalTag">SYG</span>
