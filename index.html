@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speedsoft</title>
-    <script type="module" crossorigin src="./assets/index-DkOC4l4X.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DSK2k2qY.css">
+    <script type="module" crossorigin src="./assets/index-cXkk9iWo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-kS6h0mKH.css">
   </head>
   <body>
     <div id="boot" role="status">
@@ -186,6 +186,11 @@
 
               <!-- OPERATOR GEAR -->
               <div id="custOperator" class="customPane">
+                <div id="maskInfo">
+                  <h2 id="maskName"></h2>
+                  <p id="maskDetail"></p>
+                  <a id="maskSource" target="_blank" rel="noopener noreferrer">View original ↗</a>
+                </div>
                 <div class="swatchGrid3">
                   <label class="swatchInput">Jersey <input id="jersey" type="color" /></label>
                   <label class="swatchInput">Mask <input id="maskColor" type="color" /></label>
@@ -197,7 +202,7 @@
                 <details class="buildList">
                   <summary>Real-world kit references</summary>
                   <p>Colors, patterns and tints are game cosmetics.</p>
-                  <p><a target="_blank" rel="noopener noreferrer" href="https://shop.dyepaintball.com/products/dye-i5-goggle-onyx2-0">DYE i5 Onyx 2.0 goggles</a></p>
+
                   <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/products/hstl-line-jersey-charcoal-black-grey">HK Army HSTL Jersey</a></p>
                   <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/collections/freeline-gloves">HK Army Freeline Gloves</a></p>
                   <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/collections/airsoft-gear/products/paintball-crash-arm-pads">HK Army Crash Arm Pads</a></p>
@@ -207,10 +212,13 @@
 
               <!-- REPLICA PARTS & PAINT -->
               <div id="custReplica" class="customPane" hidden>
+                <div id="classes" role="group" aria-label="Replica class"></div>
+                <p id="classHelp" hidden>Choose a replica below to equip it and see its parts.</p>
                 <div id="replicas" class="replicaGrid" role="group" aria-label="Choose replica"></div>
                 <p id="stats" class="statsStrip" aria-live="polite"></p>
 
                 <div id="partSlots"></div>
+                <div id="buildNotes">
                 <p class="smallNote" id="fitNote"></p>
                 <details class="buildList">
                   <summary>Parts list &amp; product links</summary>
@@ -226,6 +234,7 @@
 
               </div>
 
+              </div>
               <!-- TEAM BRANDING & LOGO UPLOAD -->
               <div id="custTeam" class="customPane" hidden>
                 <div class="textFields">
