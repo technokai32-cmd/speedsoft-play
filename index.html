@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speedsoft</title>
-    <script type="module" crossorigin src="./assets/index-jrFg1GKr.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-EygzSC7M.css">
+    <script type="module" crossorigin src="./assets/index-DwKt9gJ0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-SSFvumQd.css">
   </head>
   <body>
     <div id="boot" role="status">
@@ -48,7 +48,7 @@
             <div class="miniBar"><i id="navXpFill"></i></div>
           </div>
           <span id="navCredits" class="creditChip">120 CR</span>
-          <span id="equipped" class="gunChip">SSG1</span>
+          <span id="equipped" class="gunChip">G&amp;G SSG-1</span>
         </div>
       </header>
 
@@ -180,6 +180,15 @@
                   <label class="swatchInput">Pads <input id="pad" type="color" /></label>
                   <label class="swatchInput">Tracer BB <input id="tracer" type="color" /></label>
                 </div>
+                <details class="buildList">
+                  <summary>Real-world kit references</summary>
+                  <p>Colors, patterns and tints are game cosmetics.</p>
+                  <p><a target="_blank" rel="noopener noreferrer" href="https://shop.dyepaintball.com/products/dye-i5-goggle-onyx2-0">DYE i5 Onyx 2.0 goggles</a></p>
+                  <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/products/hstl-line-jersey-charcoal-black-grey">HK Army HSTL Jersey</a></p>
+                  <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/collections/freeline-gloves">HK Army Freeline Gloves</a></p>
+                  <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/collections/airsoft-gear/products/paintball-crash-arm-pads">HK Army Crash Arm Pads</a></p>
+                  <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/products/black-headband-1">HK Army Black Headband</a></p>
+                </details>
                 <h3>Headband</h3>
                 <div id="dripHeadband" class="dripGrid"></div>
                 <h3>Jersey Pattern</h3>
@@ -192,42 +201,15 @@
               <div id="custReplica" class="customPane" hidden>
                 <div id="replicas" class="replicaGrid" role="group" aria-label="Choose replica"></div>
                 <p id="stats" class="statsStrip" aria-live="polite"></p>
-                <div class="grid2">
-                  <label class="fieldBox">Muzzle<select id="muzzle">
-                    <option value="suppressor">Suppressor</option>
-                    <option value="tracer">Tracer Unit</option>
-                    <option value="comp">Compensator</option>
-                    <option value="short">Short Barrel</option>
-                  </select></label>
-                  <label class="fieldBox">Optic<select id="optic">
-                    <option value="open">Open / Iron</option>
-                    <option value="reddot">Red Dot</option>
-                    <option value="rmr">Micro RMR</option>
-                    <option value="ghost">Ghost Ring</option>
-                  </select></label>
-                  <label class="fieldBox">Stock / Air<select id="stock">
-                    <option value="drop">Drop Stock</option>
-                    <option value="skeleton">Skeleton</option>
-                    <option value="tank">HPA Tank</option>
-                    <option value="stubby">Compact Cap</option>
-                  </select></label>
-                  <label class="fieldBox">Magazine<select id="mag">
-                    <option value="standard">Standard</option>
-                    <option value="extended">Extended</option>
-                    <option value="short">Short Stubby</option>
-                    <option value="drum">Drum Mag</option>
-                  </select></label>
-                  <label class="fieldBox">Underbarrel<select id="under">
-                    <option value="clean">Clean Rail</option>
-                    <option value="angled">Angled Grip</option>
-                    <option value="light">Tac Light</option>
-                  </select></label>
-                  <label class="fieldBox">Trigger<select id="trigger">
-                    <option value="blade">Speed Blade</option>
-                    <option value="flat">Flat CNC</option>
-                    <option value="curved">Curved</option>
-                  </select></label>
-                </div>
+                <label class="fieldBox">Starting build · resets parts and paint<select id="edition"></select></label>
+                <div id="partSlots"></div>
+                <p class="smallNote" id="fitNote"></p>
+                <details class="buildList">
+                  <summary>Parts list &amp; product links</summary>
+                  <div id="buildSheet"></div>
+                  <button type="button" id="downloadBuild">Download parts list</button>
+                </details>
+                <h3>Custom paint · in game only</h3>
                 <div class="swatchGrid3">
                   <label class="swatchInput">Body <input id="shell" type="color" /></label>
                   <label class="swatchInput">Accent <input id="accent" type="color" /></label>
