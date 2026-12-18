@@ -4,10 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speedsoft</title>
-    <script type="module" crossorigin src="./assets/index-DXKvM8xI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D4yLLpOb.css">
+    <script type="module" crossorigin src="./assets/index-jrFg1GKr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-EygzSC7M.css">
   </head>
   <body>
+    <div id="boot" role="status">
+      <span>Loading the field…</span>
+      <button class="btnSmall" onclick="location.reload()">Reload</button>
+    </div>
+    <script>
+      function launchError(message) {
+        const boot = document.getElementById('boot')
+        if (!boot.hidden) boot.querySelector('span').textContent = message
+      }
+      window.addEventListener('error', event => {
+        if (event.target instanceof HTMLScriptElement || event.message)
+          launchError(/webgl/i.test(event.message || '') ? 'WebGL 2 unavailable. Enable hardware acceleration or try another browser.' : 'Game failed to load. Reload to try again.')
+      }, true)
+    </script>
+    <div id="quickStart" hidden>
+      <button id="enterField" class="ctaPrimary">Start 3v3 · Realstrike →</button>
+      <button id="openMenu" class="btnGhost">Match setup</button>
+    </div>
     <main id="menu">
       <header id="topbar">
         <div class="brand">
@@ -40,6 +58,10 @@
           <div class="playGrid">
             <div class="card playLeft">
               <h2 id="heading">Match Setup</h2>
+              <button id="play" class="ctaPrimary">
+                <span id="action">Start match</span>
+                <span class="arrow">→</span>
+              </button>
               <div id="modeCards" class="modeGrid" role="group" aria-label="Game mode">
                 <button type="button" data-mode="career" aria-pressed="true">
                   <strong>Career Ranked</strong>
@@ -119,11 +141,6 @@
               </div>
 
               <p id="rules" class="rulesLine"></p>
-
-              <button id="play" class="ctaPrimary">
-                <span id="action">Start match</span>
-                <span class="arrow">→</span>
-              </button>
             </div>
 
             <div class="card playRight">
