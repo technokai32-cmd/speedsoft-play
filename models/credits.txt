@@ -1,0 +1,33 @@
+SPEEDSOFT   /   3D MODEL CREDITS
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+FPS Arms remington (Remington 870 pump + grip template) by ccransh (870 by tris09)
+https://sketchfab.com/3d-models/fps-arms-remington-shotgun-e68ef617fe8a48cca8610d016ffd5881
+
+M4A1 by Firewarden
+https://sketchfab.com/3d-models/m4a1-40d8ef818c7549a896371cbb1f64fec6
+
+MP5 Submachine Gun by Rotuma
+https://sketchfab.com/3d-models/mp5-submachine-gun-a73b61932a0e4eecb5db5c63c158aa24
+
+M1911 pistol by egorbelous
+https://sketchfab.com/3d-models/m1911-pistol-80a0b8a6c4314da4a7b3a7cfe6cec1d4
+
+GLB conversions and source credits via cktang88 / 3d-fps
+https://github.com/cktang88/3d-fps/blob/5c8ae6d436dac133c448e6ca694bc81498c2e7ae/docs/FP_FRAMING.md
+
+Changes for Speedsoft
+Removed the original arm rigs, animations and unrelated data. Reframed and
+scaled the meshes, adjusted materials, added game attachments and animated
+moving parts. The M4 receiver, 1911 frame and 870 pump are also adapted for
+custom airsoft builds. These are artistic interpretations for a game.
+
+MOSQUITO MK1 by HYBRID ARMORY — Creative Commons Attribution-NonCommercial 4.0
+https://creativecommons.org/licenses/by-nc/4.0/
+https://www.printables.com/model/1403014-mosquito-mk1-airsoft-kit
+https://github.com/HYBRIDARMORY/MOSQUITO
+Short and long handguards, magwell and grip from STL files 8, 12, 30 and 33.
+Simplified, reoriented, scaled and recolored for game use in mosquito.glb.
+These adaptations remain under CC BY-NC 4.0. No endorsement or physical fit implied.
