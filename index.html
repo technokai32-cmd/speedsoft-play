@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speedsoft</title>
-    <script type="module" crossorigin src="./assets/index-DwKt9gJ0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-SSFvumQd.css">
+    <script type="module" crossorigin src="./assets/index-DkOC4l4X.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DSK2k2qY.css">
   </head>
   <body>
     <div id="boot" role="status">
@@ -33,6 +33,7 @@
           <span class="sub">PRO CIRCUIT</span>
         </div>
         <nav id="navTabs" role="tablist" aria-label="Main sections">
+          <button type="button" role="tab" data-view="home">Home</button>
           <button type="button" role="tab" data-view="play" aria-selected="true">Play</button>
           <button type="button" role="tab" data-view="customize" aria-selected="false">Customize</button>
           <button type="button" role="tab" data-view="career" aria-selected="false">Career &amp; Pass</button>
@@ -53,6 +54,18 @@
       </header>
 
       <div class="stageWrap">
+        <section id="viewHome" class="view" hidden>
+          <div id="portrait"></div>
+          <div class="homeInfo">
+            <strong class="circuit">SPEEDSOFT / PRO CIRCUIT</strong>
+            <h1>Take the<br>field<span>.</span></h1>
+            <button id="fieldSetup">Play <span>↗</span></button>
+            <button id="locker">Customize <span>→</span></button>
+            <div id="homeRecord"></div>
+            <progress id="homeProgress" aria-label="Level progress"></progress>
+            <div id="homeStats"></div>
+          </div>
+        </section>
         <!-- PLAY & MAP SELECT -->
         <section id="viewPlay" class="view">
           <div class="playGrid">
@@ -163,9 +176,10 @@
         <!-- CUSTOMIZE & 360° OPERATOR STUDIO -->
         <section id="viewCustomize" class="view" hidden>
           <div class="customGrid">
+            <div id="gearRail" aria-label="Gear categories"></div>
             <div class="card customLeft">
               <div id="customTabs" class="subTabs" role="tablist">
-                <button type="button" role="tab" data-tab="operator" aria-selected="true">Operator Drip</button>
+                <button type="button" role="tab" data-tab="operator" aria-selected="true">Operator</button>
                 <button type="button" role="tab" data-tab="replica" aria-selected="false">Replica &amp; Parts</button>
                 <button type="button" role="tab" data-tab="team" aria-selected="false">Team Branding</button>
               </div>
@@ -189,19 +203,13 @@
                   <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/collections/airsoft-gear/products/paintball-crash-arm-pads">HK Army Crash Arm Pads</a></p>
                   <p><a target="_blank" rel="noopener noreferrer" href="https://www.hkarmy.com/products/black-headband-1">HK Army Black Headband</a></p>
                 </details>
-                <h3>Headband</h3>
-                <div id="dripHeadband" class="dripGrid"></div>
-                <h3>Jersey Pattern</h3>
-                <div id="dripJersey" class="dripGrid"></div>
-                <h3>Mask Lens Tint</h3>
-                <div id="dripLens" class="dripGrid"></div>
               </div>
 
               <!-- REPLICA PARTS & PAINT -->
               <div id="custReplica" class="customPane" hidden>
                 <div id="replicas" class="replicaGrid" role="group" aria-label="Choose replica"></div>
                 <p id="stats" class="statsStrip" aria-live="polite"></p>
-                <label class="fieldBox">Starting build · resets parts and paint<select id="edition"></select></label>
+
                 <div id="partSlots"></div>
                 <p class="smallNote" id="fitNote"></p>
                 <details class="buildList">
@@ -215,8 +223,7 @@
                   <label class="swatchInput">Accent <input id="accent" type="color" /></label>
                   <label class="swatchInput">Grip <input id="grip" type="color" /></label>
                 </div>
-                <h3>Anodize / Surface Finish</h3>
-                <div id="dripFinish" class="dripGrid"></div>
+
               </div>
 
               <!-- TEAM BRANDING & LOGO UPLOAD -->
@@ -248,7 +255,7 @@
                   </label>
                   <button type="button" id="logoReset" class="btnGhost">Use Preset</button>
                 </div>
-                <p class="muted smallNote">Uploaded logos render live on your chest jersey and update instantly across the 360° Operator Studio.</p>
+                <p class="muted smallNote">Uploaded logos render live on your chest jersey and update instantly across the Loadout.</p>
               </div>
 
               <div class="customFooter">
@@ -260,8 +267,8 @@
             <div class="card previewStage">
               <div class="stageHeader">
                 <div>
-                  <h2>360° Operator Studio</h2>
-                  <span class="muted">Drag character to inspect jersey, name/#, mask &amp; replica</span>
+                  <h2 id="loadoutName">Loadout</h2>
+                  <span class="muted">Drag to rotate</span>
                 </div>
                 <div class="stageBtns">
                   <button type="button" id="cycle" class="btnSmall">Preview Slide</button>
@@ -278,6 +285,7 @@
                 <button type="button" data-angle="replica">Close Replica</button>
               </div>
             </div>
+            <div id="shelf"><h2 id="gearTitle"></h2><div id="gearItems"></div></div>
           </div>
         </section>
 
@@ -397,11 +405,12 @@
                 Render Resolution
                 <select id="graphics" aria-label="Graphics">
                   <option value="native">Native Display</option>
-                  <option value="auto">Auto · Target 60 FPS</option>
+                  <option value="auto">Auto · Adaptive clarity</option>
                   <option value="fast">Performance</option>
-                  <option value="sharp">High (1080p)</option>
+                  <option value="sharp">Fixed · up to 1080p</option>
                 </select>
               </label>
+              <small id="renderSize"></small>
               <div class="sliderRow mt">
                 <span>Master Volume <b id="volumeVal">100%</b></span>
                 <input id="volume" type="range" min="0" max="1" step="0.05" value="1" />
