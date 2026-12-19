@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speedsoft</title>
-    <script type="module" crossorigin src="./assets/index-CIW89KPZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-baI-rI-p.css">
+    <script type="module" crossorigin src="./assets/index-CTd2-KU2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-TMcY93BV.css">
   </head>
   <body>
     <div id="boot" role="status">
@@ -181,7 +181,7 @@
               <div id="customTabs" class="subTabs" role="tablist">
                 <button type="button" role="tab" data-tab="operator" aria-selected="true">Operator</button>
                 <button type="button" role="tab" data-tab="replica" aria-selected="false">Replica &amp; Parts</button>
-                <button type="button" role="tab" data-tab="team" aria-selected="false">Team Branding</button>
+                <button type="button" role="tab" data-tab="team" aria-selected="false">Team</button>
               </div>
 
               <!-- OPERATOR GEAR -->
@@ -204,7 +204,7 @@
                   <label class="swatchInput">Shoes <input id="shoeColor" type="color" /></label>
                   <label class="swatchInput">Tracer BB <input id="tracer" type="color" /></label>
                 </div>
-                <p id="hoseInfo"></p>
+                <button type="button" id="editSquad" class="btnGhost">Customize AI teammates →</button><p id="hoseInfo"></p>
                 <details class="buildList">
                   <summary>SLIPSTREAM // CQ · Design references</summary>
                   <p>Colors, patterns and tints are game cosmetics.</p>
@@ -245,6 +245,22 @@
               </div>
               <!-- TEAM BRANDING & LOGO UPLOAD -->
               <div id="custTeam" class="customPane" hidden>
+                <h3>Squad colors</h3>
+                <div class="grid2">
+                  <label class="swatchInput">Jersey <input id="squadJersey" type="color"></label>
+                  <label class="swatchInput">Trim <input id="squadTrim" type="color"></label>
+                </div>
+                <p class="muted smallNote">Your two AI teammates wear your jersey colors and pattern. Pick a player below to edit their gear.</p>
+                <div id="memberEditor" hidden>
+                  <div class="grid2">
+                    <label class="textBox">Name<input id="memberName" maxlength="12"></label>
+                    <label class="textBox">Number<input id="memberNumber" maxlength="2" inputmode="numeric"></label>
+                  </div>
+                  <label class="fieldBox">Replica · your saved builds<select id="memberReplica"></select></label>
+                  <label class="swatchInput">Mask color<input id="memberMask" type="color"></label>
+                  <div class="grid2" id="memberGear"></div>
+                </div>
+                <div id="playerBrand">
                 <div class="textFields">
                   <label class="textBox">
                     Team Name
@@ -273,6 +289,7 @@
                   <button type="button" id="logoReset" class="btnGhost">Use Preset</button>
                 </div>
                 <p class="muted smallNote">Uploaded logos render live on your chest jersey and update instantly across the Loadout.</p>
+                </div>
               </div>
 
               <div class="customFooter">
