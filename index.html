@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speedsoft</title>
-    <script type="module" crossorigin src="./assets/index-BXg8NYu1.js"></script>
+    <script type="module" crossorigin src="./assets/index-DpiZ8syG.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CqdYpO2C.css">
   </head>
   <body>
@@ -84,6 +84,10 @@
                   <strong>Custom Room</strong>
                   <small>Invite friends · 2–6 players · Team tags</small>
                 </button>
+                <button type="button" data-mode="fade" aria-pressed="false">
+                  <strong>FADE · 3v3 → 2v2 → 1v1</strong>
+                  <small>Shoot targets · Press lights · Six rounds, one life each</small>
+                </button>
                 <button type="button" data-mode="match" aria-pressed="false">
                   <strong>3v3 Elimination</strong>
                   <small>Custom Bot Match · One-Hit Air-Out</small>
@@ -91,10 +95,6 @@
                 <button type="button" data-mode="flag" aria-pressed="false">
                   <strong>3v3 Center Flag</strong>
                   <small>Pull Center Flag Across Enemy Break</small>
-                </button>
-                <button type="button" data-mode="hill" aria-pressed="false">
-                  <strong>3v3 King of Hill</strong>
-                  <small>Hold Mid Control Zone · 3s Respawns</small>
                 </button>
                 <button type="button" data-mode="practice" aria-pressed="false">
                   <strong>Practice &amp; Range</strong>
@@ -125,6 +125,13 @@
               </div>
 
               <div class="inlineControls">
+                <label id="partnerWrap" class="fieldBox" hidden>
+                  2v2 partner
+                  <select id="partner" aria-label="2v2 partner">
+                    <option value="-1">Left wing</option>
+                    <option value="1">Right wing</option>
+                  </select>
+                </label>
                 <label id="seriesWrap" class="fieldBox">
                   Series Length
                   <select id="seriesLen" aria-label="Series length">
